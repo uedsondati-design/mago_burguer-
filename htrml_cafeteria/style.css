@@ -1,0 +1,595 @@
+/* ==========================================================================
+   1. VARIÁVEIS E RESET GLOBAL
+   ========================================================================== */
+:root {
+  --cor-fundo: #121214;
+  --cor-superficie: #1e1e24;
+  --cor-superficie-clara: #292932;
+  --cor-primaria: #f59e0b;      /* Âmbar / Laranja Dourado */
+  --cor-primaria-hover: #d97706;
+  --cor-texto: #f4f4f5;
+  --cor-texto-suave: #a1a1aa;
+  --cor-borda: #32323c;
+  --fonte-principal: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --raio-borda: 10px;
+  --transicao: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  overflow-x: hidden; /* Evita barra de rolagem horizontal */
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ==========================================================================
+   2. ACESSIBILIDADE (FOCO VISÍVEL E SKIP LINK)
+   ========================================================================== */
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--cor-primaria);
+  color: #000;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: var(--raio-borda);
+  z-index: 1000;
+  transition: top var(--transicao);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.container {
+  width: 90%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   3. BOTÕES PADRÃO
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--raio-borda);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color var(--transicao), transform var(--transicao), border-color var(--transicao);
+}
+
+.btn-primario {
+  background-color: var(--cor-primaria);
+  color: #121214;
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-primaria-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secundario {
+  background-color: transparent;
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.btn-secundario:hover {
+  background-color: var(--cor-primaria);
+  color: #121214;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ==========================================================================
+   4. CABEÇALHO E MENU RESPONSIVO (MOBILE FIRST)
+   ========================================================================== */
+.cabecalho {
+  background-color: rgba(18, 18, 20, 0.95);
+  border-bottom: 1px solid var(--cor-borda);
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  backdrop-filter: blur(8px);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--cor-primaria);
+}
+
+/* Menu Hambúrguer Mobile (CSS Puro) */
+.menu-checkbox {
+  display: none;
+}
+
+.menu-icone {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.menu-icone .linha {
+  height: 3px;
+  width: 100%;
+  background-color: var(--cor-texto);
+  border-radius: 2px;
+  transition: var(--transicao);
+}
+
+.navegacao {
+  position: absolute;
+  top: 72px;
+  left: 0;
+  width: 100%;
+  background-color: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.menu-checkbox:checked ~ .navegacao {
+  max-height: 340px;
+}
+
+.menu-lista {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 5%;
+  gap: 1rem;
+}
+
+.menu-lista a {
+  display: block;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  transition: color var(--transicao);
+}
+
+.menu-lista a:hover {
+  color: var(--cor-primaria);
+}
+
+.btn-nav {
+  background-color: var(--cor-primaria);
+  color: #121214 !important;
+  padding: 0.6rem 1.2rem !important;
+  border-radius: var(--raio-borda);
+  text-align: center;
+}
+
+/* ==========================================================================
+   5. HERO SECTION
+   ========================================================================== */
+.hero {
+  padding: 3.5rem 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.tag-destaque {
+  display: inline-block;
+  background-color: rgba(245, 158, 11, 0.15);
+  color: var(--cor-primaria);
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-texto h1 {
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero-texto p {
+  color: var(--cor-texto-suave);
+  margin-bottom: 1.8rem;
+  font-size: 1.05rem;
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-imagem img {
+  border-radius: var(--raio-borda);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--cor-borda);
+}
+
+/* ==========================================================================
+   6. SEÇÃO CARDÁPIO (CARDS DE PRODUTOS)
+   ========================================================================== */
+.secao-cardapio {
+  padding: 4rem 0;
+  background-color: var(--cor-superficie);
+}
+
+.secao-cabecalho {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 3rem auto;
+}
+
+.secao-cabecalho h2 {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.secao-cabecalho p {
+  color: var(--cor-texto-suave);
+}
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.card-produto {
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transicao), border-color var(--transicao);
+}
+
+.card-produto:hover {
+  transform: translateY(-6px);
+  border-color: var(--cor-primaria);
+}
+
+.card-imagem img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-corpo {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-topo h3 {
+  font-size: 1.25rem;
+}
+
+.preco {
+  color: var(--cor-primaria);
+  font-weight: 800;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.card-corpo p {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.btn-card {
+  background-color: var(--cor-superficie-clara);
+  color: var(--cor-texto);
+  width: 100%;
+}
+
+.btn-card:hover {
+  background-color: var(--cor-primaria);
+  color: #121214;
+}
+
+/* ==========================================================================
+   7. SEÇÃO DIFERENCIAIS
+   ========================================================================== */
+.secao-diferenciais {
+  padding: 4rem 0;
+}
+
+.grade-diferenciais {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.item-diferencial {
+  background-color: var(--cor-superficie);
+  padding: 2rem;
+  border-radius: var(--raio-borda);
+  border-left: 4px solid var(--cor-primaria);
+}
+
+.item-diferencial h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.item-diferencial p {
+  color: var(--cor-texto-suave);
+}
+
+/* ==========================================================================
+   8. SEÇÃO CONTATO E FORMULÁRIO
+   ========================================================================== */
+.secao-contato {
+  padding: 4rem 0;
+  background-color: var(--cor-superficie);
+}
+
+.contato-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.contato-info h2 {
+  font-size: 1.9rem;
+  margin-bottom: 1rem;
+}
+
+.contato-info p {
+  color: var(--cor-texto-suave);
+  margin-bottom: 1.5rem;
+}
+
+.lista-info li {
+  margin-bottom: 0.8rem;
+  color: var(--cor-texto);
+}
+
+.formulario-contato {
+  background-color: var(--cor-fundo);
+  padding: 2rem;
+  border-radius: var(--raio-borda);
+  border: 1px solid var(--cor-borda);
+}
+
+.campo-grupo {
+  margin-bottom: 1.2rem;
+}
+
+.campo-grupo label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus {
+  border-color: var(--cor-primaria);
+  outline: none;
+}
+
+/* ==========================================================================
+   9. RODAPÉ
+   ========================================================================== */
+.rodape {
+  padding: 2rem 0;
+  border-top: 1px solid var(--cor-borda);
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   10. JANELA MODAL INTERATIVA (CSS PURO COM :TARGET)
+   ========================================================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transicao);
+  z-index: 1000;
+}
+
+.modal:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-caixa {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-primaria);
+  border-radius: var(--raio-borda);
+  padding: 2rem;
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+.modal-caixa h2 {
+  margin-bottom: 0.6rem;
+}
+
+.modal-caixa p {
+  color: var(--cor-texto-suave);
+  margin-bottom: 1.5rem;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--cor-texto-suave);
+}
+
+.modal-fechar:hover {
+  color: var(--cor-primaria);
+}
+
+.texto-centro {
+  text-align: center;
+}
+
+/* ==========================================================================
+   11. MEDIA QUERIES (BREAKPOINTS: TABLET E DESKTOP)
+   ========================================================================== */
+
+/* Breakpoint 2: Tablet (a partir de 768px) */
+@media (min-width: 768px) {
+  .menu-icone {
+    display: none;
+  }
+
+  .navegacao {
+    position: static;
+    width: auto;
+    background: none;
+    border: none;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .menu-lista {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    gap: 1.5rem;
+  }
+
+  .hero-texto h1 {
+    font-size: 2.8rem;
+  }
+
+  .grade-produtos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-diferenciais {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contato-grid {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+}
+
+/* Breakpoint 3: Desktop (a partir de 1024px) */
+@media (min-width: 1024px) {
+  .hero {
+    padding: 5rem 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .hero-texto h1 {
+    font-size: 3.3rem;
+  }
+
+  .grade-produtos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
